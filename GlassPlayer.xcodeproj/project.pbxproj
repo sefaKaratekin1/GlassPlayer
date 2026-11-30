@@ -1,0 +1,379 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A001 /* GlassPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001 /* GlassPlayerApp.swift */; };
+		A002 /* AudioTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = B002 /* AudioTrack.swift */; };
+		A003 /* LiquidGlassModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003 /* LiquidGlassModifier.swift */; };
+		A004 /* LiquidBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B004 /* LiquidBackgroundView.swift */; };
+		A005 /* FolderPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B005 /* FolderPicker.swift */; };
+		A006 /* TrackListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B006 /* TrackListView.swift */; };
+		A007 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B007 /* ContentView.swift */; };
+		A008 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B008 /* AudioManager.swift */; };
+		A009 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = B010 /* Playlist.swift */; };
+		A010 /* PlaylistManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B011 /* PlaylistManager.swift */; };
+		A011 /* YouTubeDownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B012 /* YouTubeDownloadManager.swift */; };
+		A012 /* AddTrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B013 /* AddTrackView.swift */; };
+		A013 /* PlaylistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B014 /* PlaylistsView.swift */; };
+		A014 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = B015 /* User.swift */; };
+		A015 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B016 /* ChatMessage.swift */; };
+		A016 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B017 /* AuthManager.swift */; };
+		A017 /* ChatManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B018 /* ChatManager.swift */; };
+		A018 /* SpotifyDownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B019 /* SpotifyDownloadManager.swift */; };
+		A019 /* GiphyPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B020 /* GiphyPickerView.swift */; };
+		A020 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B021 /* ChatView.swift */; };
+		A021 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B022 /* ChatListView.swift */; };
+		A022 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B023 /* ProfileView.swift */; };
+		A023 /* CloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B024 /* CloudService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		9001 /* GlassPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B001 /* GlassPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassPlayerApp.swift; sourceTree = "<group>"; };
+		B002 /* AudioTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTrack.swift; sourceTree = "<group>"; };
+		B003 /* LiquidGlassModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassModifier.swift; sourceTree = "<group>"; };
+		B004 /* LiquidBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidBackgroundView.swift; sourceTree = "<group>"; };
+		B005 /* FolderPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPicker.swift; sourceTree = "<group>"; };
+		B006 /* TrackListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackListView.swift; sourceTree = "<group>"; };
+		B007 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B008 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		B009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B010 /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		B011 /* PlaylistManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistManager.swift; sourceTree = "<group>"; };
+		B012 /* YouTubeDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeDownloadManager.swift; sourceTree = "<group>"; };
+		B013 /* AddTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTrackView.swift; sourceTree = "<group>"; };
+		B014 /* PlaylistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistsView.swift; sourceTree = "<group>"; };
+		B015 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		B016 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		B017 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		B018 /* ChatManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatManager.swift; sourceTree = "<group>"; };
+		B019 /* SpotifyDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyDownloadManager.swift; sourceTree = "<group>"; };
+		B020 /* GiphyPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiphyPickerView.swift; sourceTree = "<group>"; };
+		B021 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		B022 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
+		B023 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		B024 /* CloudService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		555555555555555555555555 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C001 = {
+			isa = PBXGroup;
+			children = (
+				C002 /* GlassPlayer */,
+				C003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C002 /* GlassPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				B001 /* GlassPlayerApp.swift */,
+				B009 /* Info.plist */,
+				C004 /* Models */,
+				C005 /* Managers */,
+				C006 /* Modifiers */,
+				C007 /* Views */,
+				C008 /* Services */,
+			);
+			path = GlassPlayer;
+			sourceTree = "<group>";
+		};
+		C003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9001 /* GlassPlayer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B002 /* AudioTrack.swift */,
+				B010 /* Playlist.swift */,
+				B015 /* User.swift */,
+				B016 /* ChatMessage.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C005 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				B008 /* AudioManager.swift */,
+				B011 /* PlaylistManager.swift */,
+				B012 /* YouTubeDownloadManager.swift */,
+				B017 /* AuthManager.swift */,
+				B018 /* ChatManager.swift */,
+				B019 /* SpotifyDownloadManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		C006 /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				B003 /* LiquidGlassModifier.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		C007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B007 /* ContentView.swift */,
+				B004 /* LiquidBackgroundView.swift */,
+				B005 /* FolderPicker.swift */,
+				B006 /* TrackListView.swift */,
+				B013 /* AddTrackView.swift */,
+				B014 /* PlaylistsView.swift */,
+				B020 /* GiphyPickerView.swift */,
+				B021 /* ChatView.swift */,
+				B022 /* ChatListView.swift */,
+				B023 /* ProfileView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C008 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B024 /* CloudService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		222222222222222222222222 /* GlassPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D001 /* Build configuration list for PBXNativeTarget "GlassPlayer" */;
+			buildPhases = (
+				333333333333333333333333 /* Sources */,
+				555555555555555555555555 /* Frameworks */,
+				444444444444444444444444 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassPlayer;
+			productName = GlassPlayer;
+			productReference = 9001 /* GlassPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		111111111111111111111111 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1400;
+				LastUpgradeCheck = 1400;
+				TargetAttributes = {
+					222222222222222222222222 = {
+						CreatedOnToolsVersion = 14.0;
+					};
+				};
+			};
+			buildConfigurationList = D002 /* Build configuration list for PBXProject "GlassPlayer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C001;
+			productRefGroup = C003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				222222222222222222222222 /* GlassPlayer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		444444444444444444444444 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		333333333333333333333333 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A001 /* GlassPlayerApp.swift in Sources */,
+				A002 /* AudioTrack.swift in Sources */,
+				A003 /* LiquidGlassModifier.swift in Sources */,
+				A004 /* LiquidBackgroundView.swift in Sources */,
+				A005 /* FolderPicker.swift in Sources */,
+				A006 /* TrackListView.swift in Sources */,
+				A007 /* ContentView.swift in Sources */,
+				A008 /* AudioManager.swift in Sources */,
+				A009 /* Playlist.swift in Sources */,
+				A010 /* PlaylistManager.swift in Sources */,
+				A011 /* YouTubeDownloadManager.swift in Sources */,
+				A012 /* AddTrackView.swift in Sources */,
+				A013 /* PlaylistsView.swift in Sources */,
+				A014 /* User.swift in Sources */,
+				A015 /* ChatMessage.swift in Sources */,
+				A016 /* AuthManager.swift in Sources */,
+				A017 /* ChatManager.swift in Sources */,
+				A018 /* SpotifyDownloadManager.swift in Sources */,
+				A019 /* GiphyPickerView.swift in Sources */,
+				A020 /* ChatView.swift in Sources */,
+				A021 /* ChatListView.swift in Sources */,
+				A022 /* ProfileView.swift in Sources */,
+				A023 /* CloudService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GlassPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.citadel.glassplayer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GlassPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.citadel.glassplayer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D001 /* Build configuration list for PBXNativeTarget "GlassPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E003 /* Debug */,
+				E004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D002 /* Build configuration list for PBXProject "GlassPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E001 /* Debug */,
+				E002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 111111111111111111111111 /* Project object */;
+}
