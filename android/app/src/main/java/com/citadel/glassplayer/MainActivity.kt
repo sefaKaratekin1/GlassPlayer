@@ -1,7 +1,6 @@
 package com.citadel.glassplayer
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -10,11 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,12 +19,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -119,7 +112,7 @@ fun MainScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // MARK: - Üst Bar (Klasör, Sohbet, İndir, Listeler, Profil)
+            // MARK: - Üst Bar
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -160,7 +153,7 @@ fun MainScreen(
                         },
                         modifier = Modifier.size(40.dp).liquidGlassCircle()
                     ) {
-                        Icon(Icons.Default.ChatBubble, contentDescription = "Sohbet", tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Email, contentDescription = "Sohbet", tint = Color.White, modifier = Modifier.size(18.dp))
                     }
 
                     // İndir Butonu
@@ -176,7 +169,7 @@ fun MainScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(Icons.Default.Download, contentDescription = "İndir", tint = Color(0xFF06B6D4), modifier = Modifier.size(16.dp))
+                        Icon(Icons.Default.ArrowDownward, contentDescription = "İndir", tint = Color(0xFF06B6D4), modifier = Modifier.size(16.dp))
                         Text("İndir", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
 
@@ -188,7 +181,7 @@ fun MainScreen(
                         },
                         modifier = Modifier.size(40.dp).liquidGlassCircle()
                     ) {
-                        Icon(Icons.Default.QueueMusic, contentDescription = "Listeler", tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.List, contentDescription = "Listeler", tint = Color.White, modifier = Modifier.size(18.dp))
                     }
 
                     // Profil Butonu
@@ -218,7 +211,7 @@ fun MainScreen(
                         },
                         modifier = Modifier.size(40.dp).liquidGlassCircle()
                     ) {
-                        Icon(Icons.Default.FormatListBulleted, contentDescription = "Şarkılar", tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Menu, contentDescription = "Şarkılar", tint = Color.White, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -237,7 +230,7 @@ fun MainScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Icon(
-                        imageVector = if (isPlaying) Icons.Default.GraphicEq else Icons.Default.MusicNote,
+                        imageVector = if (isPlaying) Icons.Default.VolumeUp else Icons.Default.PlayArrow,
                         contentDescription = "Playing",
                         tint = Color(0xFF06B6D4),
                         modifier = Modifier.size(64.dp)
@@ -348,12 +341,7 @@ fun MainScreen(
                     },
                     modifier = Modifier.size(44.dp).liquidGlassCircle()
                 ) {
-                    val icon = when (playbackMode) {
-                        PlaybackMode.SEQUENTIAL -> Icons.Default.Repeat
-                        PlaybackMode.SHUFFLE -> Icons.Default.Shuffle
-                        PlaybackMode.REPEAT_ONE -> Icons.Default.RepeatOne
-                    }
-                    Icon(icon, contentDescription = "Mod", tint = Color(0xFF06B6D4), modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Refresh, contentDescription = "Mod", tint = Color(0xFF06B6D4), modifier = Modifier.size(20.dp))
                 }
 
                 // Geri
@@ -432,11 +420,4 @@ fun MainScreen(
             ActiveSheet.NONE -> {}
         }
     }
-}
-
-fun formatTime(ms: Long): String {
-    val totalSeconds = ms / 1000
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    return "%02d:%02d".format(minutes, seconds)
 }

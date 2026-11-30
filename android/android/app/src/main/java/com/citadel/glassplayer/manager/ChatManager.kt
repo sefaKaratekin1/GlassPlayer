@@ -3,10 +3,15 @@ package com.citadel.glassplayer.manager
 import android.content.Context
 import com.citadel.glassplayer.model.ChatGroup
 import com.citadel.glassplayer.model.ChatMessage
+import com.citadel.glassplayer.service.CloudService
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class ChatManager private constructor(private val context: Context) {
     companion object {
@@ -21,6 +26,7 @@ class ChatManager private constructor(private val context: Context) {
 
     private val prefs = context.getSharedPreferences("glass_chat_prefs", Context.MODE_PRIVATE)
     private val gson = Gson()
+    private val cloudService = CloudService.getInstance(context)
 
     private val _groups = MutableStateFlow<List<ChatGroup>>(emptyList())
     val groups = _groups.asStateFlow()
@@ -28,8 +34,51 @@ class ChatManager private constructor(private val context: Context) {
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
     val messages = _messages.asStateFlow()
 
+    private val _activeGroupId = MutableStateFlow<String?>(null)
+    val activeGroupId = _activeGroupId.asStateFlow()
+
     init {
         loadData()
+        startCloudSyncLoop()
+    }
+
+    fun setActiveGroup(groupId: String?) {
+        _activeGroupId.value = groupId
+    }
+
+    // 3 Saniyelik Canlı Sohbet Senkronizasyonu
+    private fun startCloudSyncLoop() {
+        CoroutineScope(Dispatchers.IO).launch {
+            while (true) {
+                cloudService.fetchMessages(_activeGroupId.value) { remoteMsgs ->
+                    if (remoteMsgs.isNotEmpty()) {
+                        val current = _messages.value.toMutableList()
+                        for (rm in remoteMsgs) {
+                            if (current.none { it.id == rm.id }) {
+                                current.add(rm)
+                            }
+                        }
+                        _messages.value = current.sortedBy { it.timestamp }
+                        saveMessages()
+                    }
+                }
+
+                cloudService.fetchGroups { remoteGroups ->
+                    if (remoteGroups.isNotEmpty()) {
+                        val current = _groups.value.toMutableList()
+                        for (rg in remoteGroups) {
+                            if (current.none { it.id == rg.id }) {
+                                current.add(rg)
+                            }
+                        }
+                        _groups.value = current
+                        saveGroups()
+                    }
+                }
+
+                delay(3000)
+            }
+        }
     }
 
     fun createGroup(name: String, description: String, creatorId: String) {
@@ -42,6 +91,8 @@ class ChatManager private constructor(private val context: Context) {
         val updated = _groups.value.toMutableList().apply { add(newGroup) }
         _groups.value = updated
         saveGroups()
+
+        cloudService.createGroup(newGroup) {}
     }
 
     fun sendTextMessage(text: String, senderId: String, senderName: String, groupId: String? = null, recipientId: String? = null) {
@@ -49,10 +100,11 @@ class ChatManager private constructor(private val context: Context) {
             senderId = senderId,
             senderName = senderName,
             text = text.trim(),
-            groupId = groupId,
+            groupId = groupId ?: _activeGroupId.value,
             recipientId = recipientId
         )
         addMessage(msg)
+        cloudService.sendMessage(msg) {}
     }
 
     fun sendGifMessage(gifUrl: String, senderId: String, senderName: String, groupId: String? = null, recipientId: String? = null) {
@@ -60,38 +112,17 @@ class ChatManager private constructor(private val context: Context) {
             senderId = senderId,
             senderName = senderName,
             gifUrl = gifUrl,
-            groupId = groupId,
+            groupId = groupId ?: _activeGroupId.value,
             recipientId = recipientId
         )
         addMessage(msg)
-    }
-
-    fun sendImageMessage(base64: String, caption: String = "", senderId: String, senderName: String, groupId: String? = null, recipientId: String? = null) {
-        val msg = ChatMessage(
-            senderId = senderId,
-            senderName = senderName,
-            text = caption,
-            imageBase64 = base64,
-            groupId = groupId,
-            recipientId = recipientId
-        )
-        addMessage(msg)
+        cloudService.sendMessage(msg) {}
     }
 
     private fun addMessage(msg: ChatMessage) {
         val updated = _messages.value.toMutableList().apply { add(msg) }
         _messages.value = updated
         saveMessages()
-    }
-
-    fun getMessagesForGroup(groupId: String): List<ChatMessage> {
-        return _messages.value.filter { it.groupId == groupId }
-    }
-
-    fun getMessagesBetween(userA: String, userB: String): List<ChatMessage> {
-        return _messages.value.filter {
-            (it.senderId == userA && it.recipientId == userB) || (it.senderId == userB && it.recipientId == userA)
-        }
     }
 
     private fun saveGroups() {
@@ -109,6 +140,11 @@ class ChatManager private constructor(private val context: Context) {
                 val type = object : TypeToken<List<ChatGroup>>() {}.type
                 _groups.value = gson.fromJson(groupsJson, type)
             } catch (_: Exception) {}
+        }
+        if (_groups.value.isEmpty()) {
+            _groups.value = listOf(
+                ChatGroup(name = "Müzik Kulübü", description = "Genel müzik sohbet odası", createdBy = "system")
+            )
         }
 
         val msgsJson = prefs.getString("chat_messages", null)
