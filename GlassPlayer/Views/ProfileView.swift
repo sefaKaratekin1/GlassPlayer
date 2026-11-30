@@ -78,7 +78,7 @@ struct ProfileView: View {
                         selectedTab = 0
                     }
                     TabPill(title: "Topluluk & Takip", isSelected: selectedTab == 1) {
-                        triggerHaptic(.selection)
+                        triggerHaptic(.light)
                         selectedTab = 1
                     }
                 }
@@ -93,7 +93,6 @@ struct ProfileView: View {
                         }
                         
                         // MARK: - Gizli Admin Tetikleyici (HIG Uyumlu Sürüm Bilgisi)
-                        // Kullanıcı bu yazıya 5 kez dokunduğunda gizli doğrulama açılır
                         VStack(spacing: 4) {
                             Text("GlassPlayer v1.0 • Liquid Glass Audio Engine")
                                 .font(.system(.caption2, design: .monospaced))
@@ -268,96 +267,50 @@ struct ProfileView: View {
     
     // MARK: - Topluluk ve Takip Ekranı
     private var communitySection: some View {
-        VStack(spacing: 12) {
-            let others = authManager.allUsers.filter { $0.id != authManager.currentUser.id }
-            
+        let others = authManager.allUsers.filter { $0.id != authManager.currentUser.id }
+        
+        return VStack(spacing: 12) {
             if others.isEmpty {
-                VStack(spacing: 12) {
-                    Image(systemName: "person.2.slash")
-                        .font(.system(size: 40))
-                        .foregroundColor(.white.opacity(0.3))
-                    Text("Henüz başka kayıtlı kullanıcı yok")
-                        .font(.system(.subheadline, design: .rounded).weight(.medium))
-                        .foregroundColor(.white.opacity(0.6))
-                    Text("Arkadaşlarınızla aynı sunucuya bağlanarak buradan takipleşebilir ve sohbet edebilirsiniz.")
-                        .font(.system(.caption))
-                        .foregroundColor(.white.opacity(0.4))
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                }
-                .padding(.vertical, 32)
+                emptyCommunityView
             } else {
                 ForEach(others, id: \.id) { user in
-                    HStack(spacing: 12) {
-                        ZStack {
-                            Circle()
-                                .fill(user.isArtist ? LinearGradient(colors: [.cyan, .purple], startPoint: .topLeading, endPoint: .bottomTrailing) : LinearGradient(colors: [.gray.opacity(0.4), .blue.opacity(0.4)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                                .frame(width: 44, height: 44)
-                            
-                            Text(String(user.displayName.prefix(1)).uppercased())
-                                .font(.system(.headline, design: .rounded).weight(.bold))
-                                .foregroundColor(.white)
-                        }
-                        
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 6) {
-                                Text(user.displayName)
-                                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                                    .foregroundColor(.white)
-                                
-                                if user.isArtist {
-                                    Image(systemName: "checkmark.seal.fill")
-                                        .font(.system(.caption))
-                                        .foregroundColor(.cyan)
-                                }
+                    CommunityUserRow(
+                        user: user,
+                        isAdmin: authManager.isAdminSessionActive,
+                        isFollowing: authManager.isFollowing(userId: user.id),
+                        onToggleArtist: {
+                            triggerHaptic(.medium)
+                            if user.role == .artist {
+                                authManager.demoteFromArtist(userId: user.id)
+                            } else {
+                                authManager.promoteToArtist(userId: user.id)
                             }
-                            
-                            Text("\(user.role.rawValue) • \(user.followerCount) Takipçi")
-                                .font(.system(.caption2))
-                                .foregroundColor(.white.opacity(0.6))
-                        }
-                        
-                        Spacer()
-                        
-                        // Eğer yönetici oturumu aktifse Sanatçı yapma butonu göster
-                        if authManager.isAdminSessionActive {
-                            Button {
-                                triggerHaptic(.medium)
-                                if user.role == .artist {
-                                    authManager.demoteFromArtist(userId: user.id)
-                                } else {
-                                    authManager.promoteToArtist(userId: user.id)
-                                }
-                            } label: {
-                                Text(user.role == .artist ? "İptal" : "Sanatçı Yap")
-                                    .font(.system(.caption2, design: .rounded).weight(.bold))
-                                    .foregroundColor(user.role == .artist ? .red.opacity(0.8) : .white)
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 5)
-                                    .background(Capsule().fill(user.role == .artist ? Color.red.opacity(0.2) : Color.purple.opacity(0.6)))
-                            }
-                        }
-                        
-                        // Takip Et / Takipten Çık
-                        let isFollowing = authManager.isFollowing(userId: user.id)
-                        Button {
-                            triggerHaptic(.selection)
+                        },
+                        onToggleFollow: {
+                            triggerHaptic(.light)
                             authManager.toggleFollow(targetUserId: user.id)
-                        } label: {
-                            Text(isFollowing ? "Takipte" : "Takip Et")
-                                .font(.system(.caption, design: .rounded).weight(.bold))
-                                .foregroundColor(isFollowing ? .white.opacity(0.7) : .white)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 6)
-                                .background(Capsule().fill(isFollowing ? Color.white.opacity(0.15) : Color.cyan.opacity(0.8)))
                         }
-                        .frame(minHeight: 44)
-                    }
-                    .padding(12)
-                    .liquidGlass(cornerRadius: 16, opacity: 0.45, borderOpacity: 0.2)
+                    )
                 }
             }
         }
+    }
+    
+    private var emptyCommunityView: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "person.2.slash")
+                .font(.system(size: 40))
+                .foregroundColor(.white.opacity(0.3))
+            Text("Henüz başka kayıtlı kullanıcı yok")
+                .font(.system(.subheadline, design: .rounded).weight(.medium))
+                .foregroundColor(.white.opacity(0.6))
+            Text("Arkadaşlarınızla aynı sunucuya bağlanarak buradan takipleşebilir ve sohbet edebilirsiniz.")
+                .font(.system(.caption))
+                .foregroundColor(.white.opacity(0.4))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+        }
+        .padding(.vertical, 32)
     }
     
     // MARK: - Kayıt / Giriş Modalı
@@ -476,6 +429,78 @@ struct ProfileView: View {
         UIImpactFeedbackGenerator(style: style).impactOccurred()
     }
 }
+
+struct CommunityUserRow: View {
+    let user: UserProfile
+    let isAdmin: Bool
+    let isFollowing: Bool
+    let onToggleArtist: () -> Void
+    let onToggleFollow: () -> Void
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: user.isArtist ? [.cyan, .purple] : [.gray.opacity(0.4), .blue.opacity(0.4)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 44, height: 44)
+                
+                Text(String(user.displayName.prefix(1)).uppercased())
+                    .font(.system(.headline, design: .rounded).weight(.bold))
+                    .foregroundColor(.white)
+            }
+            
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(user.displayName)
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .foregroundColor(.white)
+                    
+                    if user.isArtist {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.system(.caption))
+                            .foregroundColor(.cyan)
+                    }
+                }
+                
+                Text("\(user.role.rawValue) • \(user.followerCount) Takipçi")
+                    .font(.system(.caption2))
+                    .foregroundColor(.white.opacity(0.6))
+            }
+            
+            Spacer()
+            
+            if isAdmin {
+                Button(action: onToggleArtist) {
+                    Text(user.role == .artist ? "İptal" : "Sanatçı Yap")
+                        .font(.system(.caption2, design: .rounded).weight(.bold))
+                        .foregroundColor(user.role == .artist ? .red.opacity(0.8) : .white)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(user.role == .artist ? Color.red.opacity(0.2) : Color.purple.opacity(0.6)))
+                }
+            }
+            
+            Button(action: onToggleFollow) {
+                Text(isFollowing ? "Takipte" : "Takip Et")
+                    .font(.system(.caption, design: .rounded).weight(.bold))
+                    .foregroundColor(isFollowing ? .white.opacity(0.7) : .white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(isFollowing ? Color.white.opacity(0.15) : Color.cyan.opacity(0.8)))
+            }
+            .frame(minHeight: 44)
+        }
+        .padding(12)
+        .liquidGlass(cornerRadius: 16, opacity: 0.45, borderOpacity: 0.2)
+    }
+}
+
 struct TabPill: View {
     let title: String
     let isSelected: Bool
@@ -485,6 +510,7 @@ struct TabPill: View {
         Button(action: action) {
             Text(title)
                 .font(.subheadline.weight(.medium))
+                .foregroundColor(.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .background(isSelected ? Color.accentColor.opacity(0.2) : Color.clear)

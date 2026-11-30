@@ -68,7 +68,7 @@ class CloudService: ObservableObject {
                 return
             }
             do {
-                let decoded = try JSONDecoder().decode(U.self, data: data)
+                let decoded = try JSONDecoder().decode(U.self, from: data)
                 completion(.success(decoded))
             } catch {
                 completion(.failure(error))
@@ -96,7 +96,7 @@ class CloudService: ObservableObject {
                 return
             }
             do {
-                let decoded = try JSONDecoder().decode(U.self, data: data)
+                let decoded = try JSONDecoder().decode(U.self, from: data)
                 completion(.success(decoded))
             } catch {
                 completion(.failure(error))
