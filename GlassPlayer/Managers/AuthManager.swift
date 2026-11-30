@@ -179,10 +179,10 @@ class AuthManager: ObservableObject {
     
     private func loadCurrentUser() {
         if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
-           let user = try? JSONDecoder().decode(UserProfile.self, data: data) {
+           let user = try? JSONDecoder().decode(UserProfile.self, from: data) {
             self.currentUser = user
             self.isAuthenticated = !user.isGuest
-            self.isAdminSessionActive = (user.role == .admin)
+            self.isAdminSessionActive = (user.role == UserRole.admin)
         }
     }
     
@@ -194,7 +194,7 @@ class AuthManager: ObservableObject {
     
     private func loadAllUsers() {
         if let data = UserDefaults.standard.data(forKey: allUsersKey),
-           let users = try? JSONDecoder().decode([UserProfile].self, data: data) {
+           let users = try? JSONDecoder().decode([UserProfile].self, from: data) {
             self.allUsers = users
         } else {
             self.allUsers = []

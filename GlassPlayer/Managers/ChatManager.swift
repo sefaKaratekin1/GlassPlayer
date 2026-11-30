@@ -108,7 +108,7 @@ class ChatManager: ObservableObject {
     
     private func loadGroups() {
         if let data = UserDefaults.standard.data(forKey: groupsKey),
-           let loaded = try? JSONDecoder().decode([ChatGroup].self, data: data) {
+           let loaded = try? JSONDecoder().decode([ChatGroup].self, from: data) {
             self.groups = loaded
         } else {
             // Placeholder kaldırıldı, temiz başlangıç
@@ -125,7 +125,7 @@ class ChatManager: ObservableObject {
     
     private func loadMessages() {
         if let data = UserDefaults.standard.data(forKey: messagesKey),
-           let loaded = try? JSONDecoder().decode([ChatMessage].self, data: data) {
+           let loaded = try? JSONDecoder().decode([ChatMessage].self, from: data) {
             self.messages = loaded
         }
     }

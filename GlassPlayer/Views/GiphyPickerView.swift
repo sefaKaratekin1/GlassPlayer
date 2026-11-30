@@ -193,7 +193,7 @@ struct GiphyPickerView: View {
             DispatchQueue.main.async {
                 self.isLoading = false
                 guard let data = data,
-                      let decoded = try? JSONDecoder().decode(GiphyAPIResponse.self, data: data) else {
+                      let decoded = try? JSONDecoder().decode(GiphyAPIResponse.self, from: data) else {
                     return
                 }
                 self.gifs = decoded.data

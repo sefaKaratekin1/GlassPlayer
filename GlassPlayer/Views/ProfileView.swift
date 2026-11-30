@@ -74,7 +74,7 @@ struct ProfileView: View {
                 // MARK: - HIG Sekmeler (Sadece Profilim ve Topluluk)
                 HStack(spacing: 12) {
                     TabPill(title: "Profilim", isSelected: selectedTab == 0) {
-                        triggerHaptic(.selection)
+                        triggerHaptic(.light)
                         selectedTab = 0
                     }
                     TabPill(title: "Topluluk & Takip", isSelected: selectedTab == 1) {
@@ -287,7 +287,7 @@ struct ProfileView: View {
                 }
                 .padding(.vertical, 32)
             } else {
-                ForEach(others) { user in
+                ForEach(others, id: \.id) { user in
                     HStack(spacing: 12) {
                         ZStack {
                             Circle()
@@ -474,5 +474,21 @@ struct ProfileView: View {
     
     private func triggerHaptic(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
         UIImpactFeedbackGenerator(style: style).impactOccurred()
+    }
+}
+struct TabPill: View {
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(.medium))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(isSelected ? Color.accentColor.opacity(0.2) : Color.clear)
+                .clipShape(Capsule())
+        }
     }
 }

@@ -77,7 +77,7 @@ class PlaylistManager: ObservableObject {
         }
         
         do {
-            self.playlists = try JSONDecoder().decode([Playlist].self, data: data)
+            self.playlists = try JSONDecoder().decode([Playlist].self, from: data)
         } catch {
             print("Çalma listesi yüklenemedi: \(error.localizedDescription)")
         }
