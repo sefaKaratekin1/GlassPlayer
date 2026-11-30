@@ -1,53 +1,42 @@
-# GlassPlayer - iOS 16 Liquid Glass MP3 Çalar, Topluluk & İndirici
+# GlassPlayer - Cross-Platform (iOS & Android) Liquid Glass Music Player
 
-iOS 16+ için özel olarak geliştirilmiş; **Sideloadly**, **TrollStore** ve **AltStore** ile tam uyumlu, ücretsiz Apple ID ile sorunsuz imzalanabilen, arka planda kesintisiz müzik çalabilen, akışkan **Liquid Glass** tasarımlı müzik çalar, sohbet ve YouTube/Spotify indirici uygulaması.
-
----
-
-## 🛠️ "import Citadel" iOS 17 Sorununun Çözümü & Analizi
-
-Web araştırması ve resmi `orlandos-nl/Citadel` deposunun `Package.swift` geçmişi incelendiğinde:
-- **Sorunun Nedeni:** Citadel (Swift SSH/SFTP kütüphanesi) `v0.7.0` sürümünden itibaren `Package.swift` içinde platform gereksinimini `.iOS(.v17)` olarak güncellemiştir (Swift 5.9'daki yeni Concurrency API ve SwiftNIO AsyncChannel zorunluluğundan dolayı). Bu yüzden iOS 16 projelerinde derleme hatası verir.
-- **Çözüm:** 
-  1. iOS 16 desteğini koruyan son kararlı sürüm **`0.5.0`** (veya `0.5.x`) sürümüdür (`.iOS(.v14)` ve `.iOS(.v16)` tam uyumludur).
-  2. Eğer SPM ile ekleyecekseniz kuralı `exact: "0.5.0"` olarak belirlemeniz gerekir.
-  3. Müzik çalar uygulamanızda bağımlılık kaynaklı iOS 17 çakışmalarını önlemek için projeye gereksiz harici kütüphane dayatması yapılmamış, tüm ağ ve indirme işlemleri iOS 16'nın yerel `URLSession` ve `AVFoundation` API'ları ile optimize edilmiştir.
+iOS (iPhone/iPad) ve Android için geliştirilmiş; arka planda kesintisiz müzik çalabilen, akışkan **Liquid Glass** tasarımlı müzik çalar, sohbet ve YouTube/Spotify MP3 indirici uygulaması.
 
 ---
 
-##  Yeni Eklenen Özellikler
+## 🚀 Bilgisayarda Kurulum Olmadan Otomatik IPA & APK İndirme (GitHub Actions)
 
-### 1.  Kullanıcı Hesapları, Misafir Modu & Takipleşme
-- **Misafir (Guest) Modu:** Hesap açmak zorunda kalmadan tüm internetsiz müzik çalma ve indirme özelliklerini tam fonksiyonlu kullanabilirsiniz.
-- **Kullanıcı Kayıt & Giriş:** Basit kullanıcı adı ve profil biyografisi ile hızlı hesap açma.
-- **Takipleşme Sistemi:** Arkadaşlarınızı veya sanatçıları takip edebilir, takipçi/takip edilen sayılarını görebilirsiniz.
+Bilgisayarınızda ne Mac/Xcode ne de Android Studio/JDK kurulu olmasına gerek yoktur! Projeyi GitHub'a attığınızda GitHub Actions hem iOS (`.ipa`) hem Android (`.apk`) çıktısını **otomatik olarak derler**.
 
-### 2.  Admin Yetkisiyle "Şarkıcı / Sanatçı" Yapma
-- **Admin Rolü:** Sistem yöneticisi hesabıyla (örn. `admin` kullanıcı adı) Admin Paneline erişebilirsiniz.
-- **Şarkıcı Yetkisi:** Admin, normal dinleyici hesaplarını tek tıkla **"Şarkıcı / Sanatçı"** rütbesine yükseltebilir.
-- **Şarkı Yükleme:** Şarkıcı olan kullanıcıların profilinde mavi rozet görünür ve şarkı ekleme/yayınlama yetkisi aktifleşir.
+### 1. Dosyaları GitHub'a Yükleyin:
+Masaüstünüzdeki `GlassPlayer` klasöründe terminali açıp şu komutları çalıştırın:
+```bash
+git init
+git add .
+git commit -m "GlassPlayer iOS and Android Multiplatform Release"
+git branch -M main
+git remote add origin https://github.com/KULLANICI_ADINIZ/GlassPlayer.git
+git push -u origin main
+```
 
-### 3.  Mesajlaşma, Grup Sohbetleri, Fotoğraf & GIPHY GIF
-- **Grup Sohbetleri:** Arkadaşlarınızla müzik kulübü veya ortak sohbet grupları kurabilirsiniz.
-- **Birebir (DM) Mesajlaşma:** Takip ettiğiniz kişilerle özel sohbet edebilirsiniz.
-- **Fotoğraf Gönderme:** Sohbet içinde fotoğraf arşivinizden görsel seçip gönderebilirsiniz.
-- **GIPHY Entegrasyonu:** Entegre GIPHY arama motoru ile trend olan veya aradığınız animasyonlu GIF'leri anında sohbete atabilirsiniz.
-
-### 4.  Spotify Çalma Listesi Linkinden Direkt MP3 İndirme
-- Spotify Çalma Listesi linkini (örn: `https://open.spotify.com/playlist/...`) yapıştırın.
-- Uygulama listedeki tüm parçaları ve sanatçıları otomatik ayrıştırır.
-- **"Tüm Çalma Listesini İndir"** butonuna bastığınızda şarkılar sırayla yüksek kalitede MP3 olarak indirilir, otomatik yeni bir çalma listesi oluşturulur ve internetsiz dinlemeye hazır hale gelir.
-
-### 5.  İnternetsiz Dinleme & Yerel Klasör Desteği
-- Uygulamanın en temel kuralı olan internetsiz müzik dinleme özelliği tamamen korunmuştur.
-- Telefonunuzdaki yerel MP3 klasörünü seçebilir, indirdiğiniz müzikleri hiçbir internet bağlantısı olmadan arka planda ve kilit ekranında dinleyebilirsiniz.
+### 2. Hazır Dosyaları İndirin:
+* GitHub reponuzda **Actions** sekmesine tıklayın.
+* İki ayrı derleme otomatik başlayacaktır:
+  1. **Build Android APK** -> 1-2 dakika içinde biter ve **Artifacts** kısmından doğrudan `GlassPlayer-Android-APK` (içinde `GlassPlayer.apk`) dosyanızı verir. Telefonunuza atıp tek tıkla kurabilirsiniz!
+  2. **Build iOS IPA** -> macOS sunucusunda derlenir ve **Artifacts** kısmından `GlassPlayer.ipa` dosyanızı verir. Sideloadly ile yükleyebilirsiniz!
 
 ---
 
-##  Sideloadly ile Yükleme Rehberi
+## 🌟 Öne Çıkan Özellikler
 
-1. GitHub deponuzdaki **Actions** sekmesinden derlenen `GlassPlayer.ipa` dosyasını indirin.
-2. Bilgisayarınızda **Sideloadly**'yi açıp IPA dosyasını sürükleyin.
-3. Apple ID'nizi girip **Start** butonuna basın.
-4. iPhone'unuzda **Ayarlar -> Gizlilik ve Güvenlik -> Geliştirici Modu**'nu açıp telefonu yeniden başlatın.
-5. **Ayarlar -> Genel -> VPN ve Aygıt Yönetimi** bölümünden Apple ID'nize "Güven" deyin.
+1. **İnternetsiz Müzik Dinleme & Klasör Seçimi:**
+   * Telefonunuzdaki MP3 klasörünü seçip internet olmadan arka planda ve kilit ekranında dinleyebilirsiniz.
+2. **Gelişmiş Çalma Modları:**
+   * Listeden Çal, Karıştır ve Çal (Shuffle), Sürekli Tekrarla (Repeat 1).
+3. **YouTube & Spotify MP3 İndirici:**
+   * YouTube veya Spotify playlist bağlantısı yapıştırarak yüksek kaliteli MP3 indirebilirsiniz.
+4. **Sohbet, Grup Kurma & Topluluk:**
+   * Arkadaşlarınızla sohbet grupları kurabilir, mesajlaşabilirsiniz.
+5. **Gizli Yönetici Doğrulaması:**
+   * Profil ekranının en altındaki sürüm bilgisine 5 kez dokunarak yönetici şifresiyle sanatçı ataması yapabilirsiniz.
+   * Gizli Güvenlik Anahtarınız: `GP_ADMIN_MASTER_2026`
